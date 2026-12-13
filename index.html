@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دزلي | التوصيل السريع داخل الرميثة</title>
+  
+  <!-- خطوط عربية عصرية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              950: '#3a0408',
+              900: '#5e080e',
+              800: '#7f0d15',
+              700: '#9e131d',
+            },
+            gold: {
+              400: '#f3d078',
+              500: '#d4af37',
+              600: '#b59020',
+            },
+            cream: {
+              50: '#fdfbf6',
+              100: '#f8f2e4',
+              200: '#efe3c8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #fdfbf6;
+      color: #2b090c;
+      padding-bottom: 90px;
+    }
+    .gold-border {
+      border: 2px solid #d4af37;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #f3d078 50%, #b59020 100%);
+    }
+    .crimson-gradient {
+      background: linear-gradient(135deg, #7f0d15 0%, #4a050a 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(94, 8, 14, 0.12), 0 4px 10px -2px rgba(212, 175, 55, 0.15);
+    }
+    /* إخفاء شريط التمرير مع إبقاء التمرير */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .live-dot {
+      animation: pulseRing 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 min-h-screen">
+
+  <!-- الشريط العلوي (الهيدر) -->
+  <header class="crimson-gradient text-cream-50 sticky top-0 z-40 shadow-xl border-b-2 border-gold-500">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- شعار دزلي المرسوم بدقة SVG مطابق لهوية التطبيق -->
+        <div class="w-12 h-12 rounded-2xl bg-cream-100 border-2 border-gold-500 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+          <svg viewBox="0 0 100 100" class="w-10 h-10">
+            <rect x="4" y="4" width="92" height="92" rx="20" fill="#f8f2e4" stroke="#d4af37" stroke-width="4"/>
+            <!-- دراجة التوصيل -->
+            <circle cx="33" cy="48" r="7" fill="#2b090c"/>
+            <circle cx="67" cy="48" r="7" fill="#2b090c"/>
+            <path d="M25 46 Q35 34 50 42 L62 32 L72 46 Z" fill="#7f0d15"/>
+            <rect x="24" y="25" width="16" height="14" rx="3" fill="#7f0d15" stroke="#d4af37" stroke-width="1.5"/>
+            <!-- دبوس الموقع -->
+            <path d="M80 18 C75 18 71 22 71 27 C71 34 80 42 80 42 C80 42 89 34 89 27 C89 22 85 18 80 18 Z" fill="#7f0d15"/>
+            <circle cx="80" cy="27" r="3" fill="#f8f2e4"/>
+            <!-- نص دزلي -->
+            <text x="50" y="75" font-family="Cairo, sans-serif" font-weight="900" font-size="24" fill="#7f0d15" text-anchor="middle" stroke="#d4af37" stroke-width="0.8">دزلي</text>
+            <rect x="16" y="81" width="68" height="11" rx="5" fill="#5e080e"/>
+            <text x="50" y="89" font-family="Cairo, sans-serif" font-weight="700" font-size="6.5" fill="#f8f2e4" text-anchor="middle">التوصيل السريع داخل الرميثة</text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-black tracking-wide text-gold-400">دزلي</h1>
+            <span id="cloudStatusBadge" class="text-[11px] bg-green-900/80 text-green-300 border border-green-500/40 px-2 py-0.5 rounded-full flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-green-400 live-dot"></span>
+              متصل بالسحابة
+            </span>
+          </div>
+          <p class="text-xs text-cream-200">التوصيل السريع داخل الرميثة</p>
+        </div>
+      </div>
+
+      <!-- أزرار التواصل السريع مع الكابتن -->
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/9647747458239?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%AF%D8%B2%D9%84%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D8%B1%D9%85%D9%8A%D8%AB%D8%A9" target="_blank"
+           class="bg-green-600 hover:bg-green-500 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">واتساب</span>
+        </a>
+        <a href="tel:07747458239"
+           class="gold-gradient text-crimson-950 px-3 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md transition hover:brightness-105">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span>07747458239</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعار منبثق (Toast) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-crimson-900 text-cream-50 border-2 border-gold-500 px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center gap-2 transition-all">
+    <i data-lucide="bell-ring" class="w-5 h-5 text-gold-400"></i>
+    <span id="toastMessage">تم الإرسال بنجاح!</span>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-4xl mx-auto px-4 pt-5">
+
+    <!-- ==================== 1. قسم الزبائن (الرئيسية) ==================== -->
+    <section id="tab-customer" class="space-y-6">
+      
+      <!-- بانر "اطلب الآن للتواصل مع الكابتن" -->
+      <div class="crimson-gradient rounded-3xl p-5 sm:p-6 text-cream-50 gold-border card-shadow relative overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-gold-500/20 text-gold-400 border border-gold-400/40 text-xs font-bold px-3 py-1 rounded-full">
+              خدمة التوصيل الفوري في قضاء الرميثة
+            </span>
+            <h2 class="text-2xl font-black text-white">تحتاج توصيل سريع؟ الكابتن جاهز!</h2>
+            <p class="text-sm text-cream-200">اطلب من أي مطعم أو متجر، أو أرسل طلبك مباشرة للكابتن وسيصلك أينما كنت في الرميثة.</p>
+          </div>
+          <button onclick="openDirectOrderModal()" class="gold-gradient text-crimson-950 font-black px-6 py-3.5 rounded-2xl shadow-lg hover:scale-105 transition flex items-center justify-center gap-2 shrink-0 text-base">
+            <i data-lucide="bike" class="w-5 h-5"></i>
+            اطلب الآن للتواصل مع الكابتن
+          </button>
+        </div>
+
+        <!-- أزرار التواصل المباشر السريع -->
+        <div class="mt-4 pt-4 border-t border-gold-500/30 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-gold-400 font-bold">تواصل مباشر مع الكابتن:</span>
+          <a href="https://wa.me/9647747458239?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%AF%D8%B2%D9%84%D9%8A%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" target="_blank"
+             class="bg-green-600 hover:bg-green-500 text-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            مراسلة واتساب (07747458239)
+          </a>
+          <a href="tel:07747458239"
+             class="bg-cream-100 text-crimson-900 hover:bg-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            اتصال هاتفي مباشر
+          </a>
+        </div>
+      </div>
+
+      <!-- تصفية الأقسام -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <button onclick="filterPosts('الكل')" class="category-btn active-cat bg-crimson-800 text-gold-400 border border-gold-500 px-4 py-2 rounded-xl text-xs font-bold shrink-0">الكل</button>
+        <button onclick="filterPosts('مطاعم ومشويات')" class="category-btn bg-white text-crimson-900 border border-cream-200 px-4 py-2 rounded-xl text-xs font-bold shrink-0">مطاعم ومشويات</button>
+        <button onclick="filterPosts('وجبات سريعة')" class="category-btn bg-white text-crimson-900 border border-cream-200 px-4 py-2 rounded-xl text-xs font-bold shrink-0">وجبات سريعة</button>
+        <button onclick="filterPosts('حلويات ومعجنات')" class="category-btn bg-white text-crimson-900 border border-cream-200 px-4 py-2 rounded-xl text-xs font-bold shrink-0">حلويات ومعجنات</button>
+        <button onclick="filterPosts('ماركت وأخرى')" class="category-btn bg-white text-crimson-900 border border-cream-200 px-4 py-2 rounded-xl text-xs font-bold shrink-0">ماركت وأخرى</button>
+      </div>
+
+      <!-- عنوان عروض التجار -->
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-crimson-900 flex items-center gap-2">
+          <i data-lucide="store" class="w-5 h-5 text-gold-600"></i>
+          منشورات وعروض التجار في الرميثة
+        </h3>
+        <span id="postsCount" class="text-xs font-bold text-crimson-700 bg-cream-200 px-2.5 py-1 rounded-lg">0 عروض</span>
+      </div>
+
+      <!-- شبكة عرض منشورات التجار -->
+      <div id="postsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- يتم تعبئتها تلقائياً من السحابة -->
+      </div>
+    </section>
+
+    <!-- ==================== 2. قسم بوابة التاجر ==================== -->
+    <section id="tab-merchant" class="hidden space-y-6">
+      
+      <!-- شاشة تسجيل دخول / إنشاء حساب تاجر -->
+      <div id="merchantAuthBox" class="bg-white rounded-3xl p-6 gold-border card-shadow max-w-lg mx-auto">
+        <div class="text-center space-y-2 mb-6">
+          <div class="w-14 h-14 crimson-gradient text-gold-400 rounded-2xl flex items-center justify-center mx-auto border-2 border-gold-500">
+            <i data-lucide="store" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-xl font-black text-crimson-900">بوابة التجار وأصحاب المطاعم</h2>
+          <p class="text-xs text-gray-600">أنشئ حساب تاجر لإرسال طلبات التوصيل مباشرة للكابتن ونشر وجباتك في التطبيق</p>
+        </div>
+
+        <form onsubmit="handleMerchantAuth(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-crimson-900 mb-1">اسم المطعم أو المتجر *</label>
+            <input type="text" id="merchName" required placeholder="مثال: مطعم الرميثة الملكي"
+                   class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-crimson-800 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-crimson-900 mb-1">رقم هاتف التاجر (واتساب) *</label>
+            <input type="tel" id="merchPhone" required placeholder="077XXXXXXXX"
+                   class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-crimson-800 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-crimson-900 mb-1">عنوان المتجر داخل الرميثة *</label>
+            <input type="text" id="merchAddress" required placeholder="مثال: الشارع العام - قرب الجسر"
+                   class="w-full px-4 py-3 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-crimson-800 text-sm">
+          </div>
+          <button type="submit" class="w-full crimson-gradient text-gold-400 font-black py-3.5 rounded-xl border border-gold-500 shadow-lg hover:brightness-110 transition">
+            إنشاء حساب تاجر / دخول فوري
+          </button>
+        </form>
+      </div>
+
+      <!-- لوحة تحكم التاجر بعد تسجيل الدخول -->
+      <div id="merchantDashboard" class="hidden space-y-6">
+        
+        <!-- بطاقة ترحيب التاجر -->
+        <div class="crimson-gradient text-cream-50 p-5 rounded-3xl gold-border flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-gold-400 font-bold">حساب تاجر معتمد في دزلي</span>
+            <h2 id="activeMerchTitle" class="text-xl font-black text-white mt-0.5">اسم المتجر</h2>
+            <p id="activeMerchInfo" class="text-xs text-cream-200 mt-1">العنوان • الهاتف</p>
+          </div>
+          <button onclick="logoutMerchant()" class="bg-white/10 hover:bg-white/20 text-cream-100 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            تبديل الحساب
+          </button>
+        </div>
+
+        <!-- 1. خانة أضف طلب توصيل للكابتن -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 gold-border card-shadow space-y-4">
+          <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+            <h3 class="text-lg font-black text-crimson-900 flex items-center gap-2">
+              <i data-lucide="send" class="w-5 h-5 text-crimson-700"></i>
+              أضف طلب توصيل جديد للكابتن
+            </h3>
+            <span class="text-[11px] bg-green-100 text-green-800 font-bold px-2.5 py-1 rounded-full">إرسال سحابي فوري</span>
+          </div>
+
+          <form onsubmit="submitMerchantOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">اسم الزبون المستلم *</label>
+              <input type="text" id="ordCustName" required placeholder="اسم الزبون"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">رقم هاتف الزبون *</label>
+              <input type="tel" id="ordCustPhone" required placeholder="077XXXXXXXX"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">عنوان الزبون في الرميثة *</label>
+              <input type="text" id="ordCustAddress" required placeholder="الحي / أقرب نقطة دالة"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">سعر الطلب + التوصيل (دينار) *</label>
+              <input type="number" id="ordPrice" required placeholder="مثال: 15000"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-crimson-900 mb-1">تفاصيل الطلب *</label>
+              <input type="text" id="ordDetails" required placeholder="مثال: 2 نفر كباب + ببسي"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 crimson-gradient text-gold-400 font-black py-3 rounded-xl border border-gold-500 shadow-md flex items-center justify-center gap-2 hover:brightness-110">
+                <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+                إرسال الطلب إلى تطبيق الكابتن الآن
+              </button>
+              <a href="https://wa.me/9647747458239?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%AF%D8%B2%D9%84%D9%8A%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%AA%D8%A7%D8%AC%D8%B1%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" target="_blank"
+                 class="bg-green-600 hover:bg-green-500 text-white font-bold px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                واتساب الكابتن (07747458239)
+              </a>
+              <a href="tel:07747458239"
+                 class="bg-cream-200 hover:bg-cream-100 text-crimson-900 font-bold px-4 py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                اتصال
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. خانة المنشور للعرض في التطبيق للتاجر مع السعر -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 gold-border card-shadow space-y-4">
+          <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+            <h3 class="text-lg font-black text-crimson-900 flex items-center gap-2">
+              <i data-lucide="megaphone" class="w-5 h-5 text-gold-600"></i>
+              نشر وجبة أو عرض في واجهة التطبيق (مع السعر)
+            </h3>
+          </div>
+
+          <form onsubmit="submitMerchantPost(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">اسم الوجبة أو المنتج *</label>
+              <input type="text" id="postTitle" required placeholder="مثال: صينية مشويات عائلية"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">السعر (بالدينار العراقي) *</label>
+              <input type="number" id="postPrice" required placeholder="مثال: 18000"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">القسم *</label>
+              <select id="postCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+                <option value="مطاعم ومشويات">مطاعم ومشويات</option>
+                <option value="وجبات سريعة">وجبات سريعة</option>
+                <option value="حلويات ومعجنات">حلويات ومعجنات</option>
+                <option value="ماركت وأخرى">ماركت وأخرى</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-crimson-900 mb-1">رابط صورة اختياري</label>
+              <input type="url" id="postImage" placeholder="اتركه فارغاً لصورة افتراضية جميلة"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-crimson-900 mb-1">وصف العرض ومكوناته *</label>
+              <input type="text" id="postDesc" required placeholder="مثال: 4 أسياخ كباب + 2 تكة + مقبلات وخبز حار"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full gold-gradient text-crimson-950 font-black py-3 rounded-xl shadow-md flex items-center justify-center gap-2 hover:brightness-105">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                نشر العرض الآن في التطبيق
+              </button>
+            </div>
+          </form>
+
+          <!-- قائمة منشورات هذا التاجر -->
+          <div class="pt-4 border-t border-cream-200">
+            <h4 class="text-sm font-black text-crimson-900 mb-3">منشوراتي المعروضة حالياً:</h4>
+            <div id="myMerchantPosts" class="space-y-2"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. قسم الكابتن والمالية (استلام الطلبات) ==================== -->
+    <section id="tab-captain" class="hidden space-y-6">
+      
+      <!-- عداد المبلغ المستلم من التوصيلات كلها -->
+      <div class="crimson-gradient rounded-3xl p-6 text-cream-50 gold-border card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-gold-400 font-bold flex items-center gap-1.5">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+              الصندوق المالي للكابتن (الرميثة)
+            </span>
+            <h2 class="text-sm text-cream-200 mt-1">إجمالي المبلغ المستلم من التوصيلات كلها:</h2>
+            <div class="text-3xl sm:text-4xl font-black text-gold-400 mt-1" id="totalRevenueDisplay">0 د.ع</div>
+          </div>
+          
+          <div class="grid grid-cols-3 gap-2 text-center bg-black/25 p-3 rounded-2xl border border-gold-500/30">
+            <div class="px-2">
+              <div class="text-lg font-black text-amber-400" id="statPending">0</div>
+              <div class="text-[11px] text-cream-200">قيد الانتظار</div>
+            </div>
+            <div class="px-2 border-x border-gold-500/20">
+              <div class="text-lg font-black text-blue-400" id="statActive">0</div>
+              <div class="text-[11px] text-cream-200">جاري التوصيل</div>
+            </div>
+            <div class="px-2">
+              <div class="text-lg font-black text-green-400" id="statDone">0</div>
+              <div class="text-[11px] text-cream-200">مكتملة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قائمة الطلبات الواردة سحابياً -->
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-crimson-900 flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-crimson-700"></i>
+          الطلبات الواردة من التجار والزبائن
+        </h3>
+        <button onclick="playNotificationSound()" class="text-xs bg-cream-200 text-crimson-900 font-bold px-3 py-1.5 rounded-xl flex items-center gap-1">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+          اختبار صوت التنبيه
+        </button>
+      </div>
+
+      <div id="captainOrdersList" class="space-y-4">
+        <!-- يتم تعبئتها تلقائياً من السحابة -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة "اطلب الآن للتواصل مع الكابتن" المنبثقة -->
+  <div id="directOrderModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-md w-full p-6 gold-border shadow-2xl space-y-4 relative">
+      <button onclick="closeDirectOrderModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-cream-200 text-crimson-900 flex items-center justify-center font-bold">✕</button>
+      
+      <div class="text-center space-y-1">
+        <span class="text-xs font-bold text-crimson-700 bg-cream-200 px-3 py-1 rounded-full">توصيل سريع داخل الرميثة</span>
+        <h3 class="text-xl font-black text-crimson-900 pt-1">اطلب الآن للتواصل مع الكابتن</h3>
+        <p class="text-xs text-gray-600">أرسل طلبك مباشرة للكابتن وسيتم التواصل معك فوراً</p>
+      </div>
+
+      <form onsubmit="submitCustomerDirectOrder(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-crimson-900 mb-1">اسمك الكريم *</label>
+          <input type="text" id="custModalName" required placeholder="أدخل اسمك"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-crimson-900 mb-1">رقم هاتفك (واتساب / اتصال) *</label>
+          <input type="tel" id="custModalPhone" required placeholder="077XXXXXXXX"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-crimson-900 mb-1">عنوانك في الرميثة *</label>
+          <input type="text" id="custModalAddress" required placeholder="المنطقة / قرب نقطة دالة"
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-crimson-900 mb-1">تفاصيل الطلب أو اسم المطعم *</label>
+          <textarea id="custModalDetails" rows="2" required placeholder="اكتب طلبك هنا..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-white text-sm"></textarea>
+        </div>
+        <input type="hidden" id="custModalPrice" value="0">
+
+        <button type="submit" class="w-full crimson-gradient text-gold-400 font-black py-3 rounded-xl border border-gold-500 shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          إرسال الطلب للكابتن عبر السحابة
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-cream-200 grid grid-cols-2 gap-2">
+        <a id="modalWhatsappLink" href="https://wa.me/9647747458239?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%AF%D8%B2%D9%84%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84" target="_blank"
+           class="bg-green-600 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          واتساب الكابتن
+        </a>
+        <a href="tel:07747458239"
+           class="gold-gradient text-crimson-950 text-xs font-black py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          اتصال 07747458239
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t-2 border-gold-500 shadow-2xl z-40">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 h-16">
+      <button onclick="switchTab('customer')" id="nav-customer" class="nav-btn flex flex-col items-center justify-center gap-1 text-crimson-900 font-black bg-cream-100 border-t-4 border-crimson-800">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-xs">الرئيسية والطلبات</span>
+      </button>
+      <button onclick="switchTab('merchant')" id="nav-merchant" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-500 font-bold hover:text-crimson-800">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span class="text-xs">حساب تاجر</span>
+      </button>
+      <button onclick="switchTab('captain')" id="nav-captain" class="nav-btn flex flex-col items-center justify-center gap-1 text-gray-500 font-bold hover:text-crimson-800 relative">
+        <i data-lucide="bike" class="w-5 h-5"></i>
+        <span class="text-xs">لوحة الكابتن والمالية</span>
+        <span id="navBadge" class="hidden absolute top-2 right-1/4 bg-red-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== السكربت والربط السحابي (Firebase + Local Cloud Fallback) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // ضع إعدادات مشروع Firebase الخاص بك هنا لتفعيل السحابة العالمية عبر الإنترنت
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    let db = null;
+    let useFirebase = false;
+
+    if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        useFirebase = true;
+      } catch (e) {
+        console.warn("تم التحويل للسحابة المحلية التلقائية:", e);
+      }
+    }
+
+    // بيانات افتراضية أولية لمنشورات التجار في الرميثة
+    const defaultPosts = [
+      {
+        id: 'demo-1',
+        merchantName: 'مشويات الرميثة الملكي',
+        merchantPhone: '07747458239',
+        title: 'نفر كباب عراقي مشوي على الفحم',
+        price: 10000,
+        category: 'مطاعم ومشويات',
+        desc: '4 أسياخ كباب لحم غنم طازج مع طماطة وبصل مشوي وخبز حار ومقبلات',
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'demo-2',
+        merchantName: 'برغر هاوس الرميثة',
+        merchantPhone: '07747458239',
+        title: 'وجبة دبل تشيز برغر مع فنكر',
+        price: 7500,
+        category: 'وجبات سريعة',
+        desc: 'قطعتين لحم بقري مشوي مع جبن شيدر سايح وبطاطا مقرمشة ومشروب غازي',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'demo-3',
+        merchantName: 'حلويات السلطان',
+        merchantPhone: '07747458239',
+        title: 'كيلو بقلاوة بالفستق الحلبي',
+        price: 16000,
+        category: 'حلويات ومعجنات',
+        desc: 'بقلاوة طازجة بالسمن الحر محشوة بأجود أنواع الفستق الحلبي',
+        image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    let allOrders = [];
+    let allPosts = [];
+    let currentCategory = 'الكل';
+    let lastOrderCount = 0;
+
+    // ==================== دوال السحابة الموحدة ====================
+    function initCloudSync() {
+      if (useFirebase) {
+        // الاستماع الفوري للطلبات من Firestore
+        const qOrders = query(collection(db, "dazli_orders"), orderBy("createdAt", "desc"));
+        onSnapshot(qOrders, (snapshot) => {
+          const newOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (newOrders.length > lastOrderCount && lastOrderCount !== 0) {
+            playNotificationSound();
+            showToast("وصل طلب توصيل جديد الآن!");
+          }
+          lastOrderCount = newOrders.length;
+          allOrders = newOrders;
+          renderCaptainDashboard();
+        });
+
+        // الاستماع الفوري لمنشورات التجار من Firestore
+        const qPosts = query(collection(db, "dazli_posts"), orderBy("createdAt", "desc"));
+        onSnapshot(qPosts, (snapshot) => {
+          const cloudPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          allPosts = cloudPosts.length > 0 ? cloudPosts : defaultPosts;
+          renderPosts();
+          renderMerchantOwnPosts();
+        });
+      } else {
+        // السحابة المحلية الفورية (تعمل فوراً بدون إعدادات وتزامن بين التبويبات)
+        loadLocalCloud();
+        window.addEventListener('storage', () => {
+          loadLocalCloud(true);
+        });
+      }
+    }
+
+    function loadLocalCloud(isExternalUpdate = false) {
+      const savedOrders = JSON.parse(localStorage.getItem('dazli_orders') || '[]');
+      if (isExternalUpdate && savedOrders.length > allOrders.length) {
+        playNotificationSound();
+        showToast("وصل طلب توصيل جديد الآن!");
+      }
+      allOrders = savedOrders;
+
+      const savedPosts = JSON.parse(localStorage.getItem('dazli_posts') || 'null');
+      if (!savedPosts) {
+        localStorage.setItem('dazli_posts', JSON.stringify(defaultPosts));
+        allPosts = defaultPosts;
+      } else {
+        allPosts = savedPosts;
+      }
+
+      renderCaptainDashboard();
+      renderPosts();
+      renderMerchantOwnPosts();
+    }
+
+    async function cloudAddOrder(orderData) {
+      if (useFirebase) {
+        await addDoc(collection(db, "dazli_orders"), {
+          ...orderData,
+          createdAt: serverTimestamp()
+        });
+      } else {
+        const newOrder = { id: 'ord-' + Date.now(), ...orderData, time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }) };
+        allOrders.unshift(newOrder);
+        localStorage.setItem('dazli_orders', JSON.stringify(allOrders));
+        renderCaptainDashboard();
+      }
+      playNotificationSound();
+    }
+
+    async function cloudUpdateOrderStatus(orderId, newStatus) {
+      if (useFirebase) {
+        await updateDoc(doc(db, "dazli_orders", orderId), { status: newStatus });
+      } else {
+        allOrders = allOrders.map(o => o.id === orderId ? { ...o, status: newStatus } : o);
+        localStorage.setItem('dazli_orders', JSON.stringify(allOrders));
+        renderCaptainDashboard();
+      }
+      showToast("تم تحديث حالة الطلب إلى: " + newStatus);
+    }
+
+    async function cloudDeleteOrder(orderId) {
+      if (useFirebase) {
+        await deleteDoc(doc(db, "dazli_orders", orderId));
+      } else {
+        allOrders = allOrders.filter(o => o.id !== orderId);
+        localStorage.setItem('dazli_orders', JSON.stringify(allOrders));
+        renderCaptainDashboard();
+      }
+      showToast("تم حذف الطلب");
+    }
+
+    async function cloudAddPost(postData) {
+      if (useFirebase) {
+        await addDoc(collection(db, "dazli_posts"), {
+          ...postData,
+          createdAt: serverTimestamp()
+        });
+      } else {
+        const newPost = { id: 'post-' + Date.now(), ...postData };
+        allPosts.unshift(newPost);
+        localStorage.setItem('dazli_posts', JSON.stringify(allPosts));
+        renderPosts();
+        renderMerchantOwnPosts();
+      }
+    }
+
+    async function cloudDeletePost(postId) {
+      if (useFirebase) {
+        await deleteDoc(doc(db, "dazli_posts", postId));
+      } else {
+        allPosts = allPosts.filter(p => p.id !== postId);
+        localStorage.setItem('dazli_posts', JSON.stringify(allPosts));
+        renderPosts();
+        renderMerchantOwnPosts();
+      }
+      showToast("تم حذف المنشور من التطبيق");
+    }
+
+    // ==================== واجهة العرض والتفاعل ====================
+    window.switchTab = function(tabName) {
+      ['customer', 'merchant', 'captain'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const nav = document.getElementById('nav-' + t);
+        nav.classList.remove('text-crimson-900', 'font-black', 'bg-cream-100', 'border-t-4', 'border-crimson-800');
+        nav.classList.add('text-gray-500', 'font-bold');
+      });
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + tabName);
+      activeNav.classList.add('text-crimson-900', 'font-black', 'bg-cream-100', 'border-t-4', 'border-crimson-800');
+      activeNav.classList.remove('text-gray-500', 'font-bold');
+    };
+
+    window.filterPosts = function(category) {
+      currentCategory = category;
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        if (btn.textContent.trim() === category) {
+          btn.className = 'category-btn active-cat bg-crimson-800 text-gold-400 border border-gold-500 px-4 py-2 rounded-xl text-xs font-bold shrink-0';
+        } else {
+          btn.className = 'category-btn bg-white text-crimson-900 border border-cream-200 px-4 py-2 rounded-xl text-xs font-bold shrink-0';
+        }
+      });
+      renderPosts();
+    };
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const filtered = currentCategory === 'الكل' ? allPosts : allPosts.filter(p => p.category === currentCategory);
+      document.getElementById('postsCount').textContent = `${filtered.length} عروض`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl gold-border text-gray-500 text-sm">لا توجد منشورات في هذا القسم حالياً</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(post => `
+        <div class="bg-white rounded-3xl overflow-hidden gold-border card-shadow flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-cream-200">
+              <img src="${post.image || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80'}" alt="${post.title}" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 bg-crimson-900/90 text-gold-400 text-[11px] font-bold px-3 py-1 rounded-full border border-gold-500/50">
+                ${post.merchantName}
+              </span>
+              <span class="absolute bottom-3 left-3 gold-gradient text-crimson-950 font-black text-sm px-3.5 py-1 rounded-xl shadow-md">
+                ${Number(post.price).toLocaleString()} د.ع
+              </span>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="text-[11px] text-crimson-700 font-bold">${post.category}</div>
+              <h4 class="text-base font-black text-crimson-950">${post.title}</h4>
+              <p class="text-xs text-gray-600 leading-relaxed">${post.desc}</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0 flex items-center gap-2">
+            <button onclick="openDirectOrderModal('${post.title} - من ${post.merchantName}', ${post.price})"
+                    class="flex-1 crimson-gradient text-gold-400 font-black py-2.5 rounded-xl text-xs border border-gold-500 flex items-center justify-center gap-1.5 hover:brightness-110">
+              <i data-lucide="bike" class="w-4 h-4"></i>
+              اطلب الآن للتواصل مع الكابتن
+            </button>
+            <a href="https://wa.me/9647747458239?text=${encodeURIComponent('مرحباً كابتن دزلي، أريد طلب: ' + post.title + ' من ' + post.merchantName + ' بسعر ' + post.price + ' دينار')}" target="_blank"
+               class="bg-green-600 text-white p-2.5 rounded-xl hover:bg-green-500" title="اطلب عبر واتساب">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== إدارة حساب التاجر ====================
+    function checkMerchantSession() {
+      const merch = JSON.parse(localStorage.getItem('dazli_merchant_user') || 'null');
+      if (merch) {
+        document.getElementById('merchantAuthBox').classList.add('hidden');
+        document.getElementById('merchantDashboard').classList.remove('hidden');
+        document.getElementById('activeMerchTitle').textContent = merch.name;
+        document.getElementById('activeMerchInfo').textContent = `${merch.address} • ${merch.phone}`;
+        renderMerchantOwnPosts();
+      } else {
+        document.getElementById('merchantAuthBox').classList.remove('hidden');
+        document.getElementById('merchantDashboard').classList.add('hidden');
+      }
+    }
+
+    window.handleMerchantAuth = function(e) {
+      e.preventDefault();
+      const merch = {
+        name: document.getElementById('merchName').value.trim(),
+        phone: document.getElementById('merchPhone').value.trim(),
+        address: document.getElementById('merchAddress').value.trim()
+      };
+      localStorage.setItem('dazli_merchant_user', JSON.stringify(merch));
+      checkMerchantSession();
+      showToast("تم تفعيل حساب التاجر بنجاح!");
+    };
+
+    window.logoutMerchant = function() {
+      localStorage.removeItem('dazli_merchant_user');
+      checkMerchantSession();
+    };
+
+    window.submitMerchantOrder = async function(e) {
+      e.preventDefault();
+      const merch = JSON.parse(localStorage.getItem('dazli_merchant_user'));
+      const orderData = {
+        source: 'تاجر: ' + merch.name,
+        merchantPhone: merch.phone,
+        merchantAddress: merch.address,
+        customerName: document.getElementById('ordCustName').value.trim(),
+        customerPhone: document.getElementById('ordCustPhone').value.trim(),
+        customerAddress: document.getElementById('ordCustAddress').value.trim(),
+        price: Number(document.getElementById('ordPrice').value) || 0,
+        details: document.getElementById('ordDetails').value.trim(),
+        status: 'قيد الانتظار'
+      };
+      await cloudAddOrder(orderData);
+      e.target.reset();
+      showToast("تم إرسال الطلب إلى الكابتن بنجاح!");
+    };
+
+    window.submitMerchantPost = async function(e) {
+      e.preventDefault();
+      const merch = JSON.parse(localStorage.getItem('dazli_merchant_user'));
+      const postData = {
+        merchantName: merch.name,
+        merchantPhone: merch.phone,
+        title: document.getElementById('postTitle').value.trim(),
+        price: Number(document.getElementById('postPrice').value) || 0,
+        category: document.getElementById('postCategory').value,
+        image: document.getElementById('postImage').value.trim() || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80',
+        desc: document.getElementById('postDesc').value.trim()
+      };
+      await cloudAddPost(postData);
+      e.target.reset();
+      showToast("تم نشر عرضك في الواجهة الرئيسية بنجاح!");
+    };
+
+    function renderMerchantOwnPosts() {
+      const merch = JSON.parse(localStorage.getItem('dazli_merchant_user') || 'null');
+      const container = document.getElementById('myMerchantPosts');
+      if (!merch || !container) return;
+
+      const myPosts = allPosts.filter(p => p.merchantName === merch.name);
+      if (myPosts.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-500">لم تقم بنشر أي عروض بعد.</p>`;
+        return;
+      }
+
+      container.innerHTML = myPosts.map(p => `
+        <div class="flex items-center justify-between bg-cream-50 p-3 rounded-xl border border-cream-200">
+          <div>
+            <div class="text-sm font-bold text-crimson-950">${p.title}</div>
+            <div class="text-xs text-crimson-700 font-bold">${Number(p.price).toLocaleString()} د.ع • ${p.category}</div>
+          </div>
+          <button onclick="deletePost('${p.id}')" class="text-red-600 hover:bg-red-50 p-2 rounded-lg text-xs font-bold flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            حذف
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.deletePost = (id) => cloudDeletePost(id);
+
+    // ==================== نافذة طلب الزبون المباشر ====================
+    window.openDirectOrderModal = function(prefillDetails = '', prefillPrice = 0) {
+      document.getElementById('custModalDetails').value = prefillDetails;
+      document.getElementById('custModalPrice').value = prefillPrice;
+      const modal = document.getElementById('directOrderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDirectOrderModal = function() {
+      const modal = document.getElementById('directOrderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.submitCustomerDirectOrder = async function(e) {
+      e.preventDefault();
+      const orderData = {
+        source: 'طلب زبون مباشر',
+        customerName: document.getElementById('custModalName').value.trim(),
+        customerPhone: document.getElementById('custModalPhone').value.trim(),
+        customerAddress: document.getElementById('custModalAddress').value.trim(),
+        details: document.getElementById('custModalDetails').value.trim(),
+        price: Number(document.getElementById('custModalPrice').value) || 0,
+        status: 'قيد الانتظار'
+      };
+      await cloudAddOrder(orderData);
+      e.target.reset();
+      closeDirectOrderModal();
+      showToast("تم إرسال طلبك للكابتن! سيتواصل معك حالاً.");
+    };
+
+    // ==================== لوحة تحكم الكابتن والمالية ====================
+    function renderCaptainDashboard() {
+      const list = document.getElementById('captainOrdersList');
+      
+      // حساب إجمالي المبلغ المستلم من التوصيلات المكتملة
+      const completedOrders = allOrders.filter(o => o.status === 'تم التسليم');
+      const totalRevenue = completedOrders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+      
+      const pendingCount = allOrders.filter(o => o.status === 'قيد الانتظار').length;
+      const activeCount = allOrders.filter(o => o.status === 'جاري التوصيل').length;
+
+      document.getElementById('totalRevenueDisplay').textContent = `${totalRevenue.toLocaleString()} د.ع`;
+      document.getElementById('statPending').textContent = pendingCount;
+      document.getElementById('statActive').textContent = activeCount;
+      document.getElementById('statDone').textContent = completedOrders.length;
+
+      const badge = document.getElementById('navBadge');
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (allOrders.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center gold-border text-gray-500 text-sm">لا توجد طلبات توصيل واردة حتى الآن</div>`;
+        return;
+      }
+
+      list.innerHTML = allOrders.map(ord => {
+        let statusStyle = 'bg-amber-100 text-amber-800 border-amber-300';
+        if (ord.status === 'جاري التوصيل') statusStyle = 'bg-blue-100 text-blue-800 border-blue-300';
+        if (ord.status === 'تم التسليم') statusStyle = 'bg-green-100 text-green-800 border-green-300';
+
+        const cleanPhone = (ord.customerPhone || '').replace(/^0/, '964');
+
+        return `
+          <div class="bg-white rounded-3xl p-5 gold-border card-shadow space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 pb-3">
+              <div>
+                <span class="text-xs font-black text-crimson-800 bg-cream-100 px-2.5 py-1 rounded-lg">${ord.source}</span>
+                <span class="text-[11px] text-gray-400 mr-2">${ord.time || 'الآن'}</span>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full border ${statusStyle}">${ord.status}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+              <div><span class="text-gray-500 text-xs">الزبون:</span> <strong class="text-crimson-950">${ord.customerName}</strong></div>
+              <div><span class="text-gray-500 text-xs">العنوان:</span> <strong class="text-crimson-950">${ord.customerAddress}</strong></div>
+              <div class="sm:col-span-2 bg-cream-50 p-2.5 rounded-xl border border-cream-200 text-xs">
+                <span class="text-gray-500">تفاصيل الطلب:</span> <strong class="text-crimson-900">${ord.details}</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="text-base font-black text-crimson-900">
+                المبلغ: <span class="text-gold-600">${Number(ord.price).toLocaleString()} د.ع</span>
+              </div>
+
+              <!-- أزرار التواصل مع الزبون -->
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/${cleanPhone}" target="_blank" class="bg-green-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  واتساب الزبون
+                </a>
+                <a href="tel:${ord.customerPhone}" class="bg-cream-200 text-crimson-900 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                  ${ord.customerPhone}
+                </a>
+              </div>
+            </div>
+
+            <!-- أزرار تغيير حالة الطلب -->
+            <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center gap-2">
+              <button onclick="updateStatus('${ord.id}', 'جاري التوصيل')" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl">
+                استلام وجاري التوصيل
+              </button>
+              <button onclick="updateStatus('${ord.id}', 'تم التسليم')" class="flex-1 bg-green-600 hover:bg-green-500 text-white text-xs font-bold py-2.5 rounded-xl">
+                تم التسليم واستلام المبلغ ✓
+              </button>
+              <button onclick="deleteOrder('${ord.id}')" class="bg-red-50 text-red-600 hover:bg-red-100 p-2.5 rounded-xl" title="حذف الطلب">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.updateStatus = (id, status) => cloudUpdateOrderStatus(id, status);
+    window.deleteOrder = (id) => cloudDeleteOrder(id);
+
+    // ==================== التنبيهات الصوتية والبصرية ====================
+    window.showToast = function(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    };
+
+    window.playNotificationSound = function() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    };
+
+    // تشغيل التطبيق
+    lucide.createIcons();
+    checkMerchantSession();
+    initCloudSync();
+  </script>
+</body>
+</html>
